@@ -1,395 +1,446 @@
-#include <stdio.h>
+PROGRAM1:
+class MatrixAddition {
+    public static void main(String[] args) {
 
-int main() {
-    int A[2][3] = {{0,5,0},{3,0,0}};
-    int B[2][3] = {{0,2,0},{0,4,0}};
-    int S[2][3], T[3][2];
+        int[][] A = {
+            {1, 2},
+            {3, 4}
+        };
 
-    int i, j;
+        int[][] B = {
+            {5, 6},
+            {7, 8}
+        };
 
-    printf("Matrix A:\n");
-    for(i=0; i<2; i++) {
-        for(j=0; j<3; j++)
-            printf("%d ", A[i][j]);
-        printf("\n");
-    }
+        int[][] C = new int[2][2];
 
-    printf("\nTranspose of A:\n");
-    for(i=0; i<2; i++) {
-        for(j=0; j<3; j++)
-            T[j][i] = A[i][j];
-    }
-
-    for(i=0; i<3; i++) {
-        for(j=0; j<2; j++)
-            printf("%d ", T[i][j]);
-        printf("\n");
-    }
-
-    printf("\nMatrix B:\n");
-    for(i=0; i<2; i++) {
-        for(j=0; j<3; j++)
-            printf("%d ", B[i][j]);
-        printf("\n");
-    }
-
-    printf("\nSum of A + B:\n");
-    for(i=0; i<2; i++) {
-        for(j=0; j<3; j++) {
-            S[i][j] = A[i][j] + B[i][j];
-            printf("%d ", S[i][j]);
-        }
-        printf("\n");
-    }
-PROGRAM3:
-#include <stdio.h>
-#define MAX 20
-
-int stack[MAX], top = -1;
-
-void push()
-{
-    int x;
-    if(top == MAX-1)
-        printf("\nStack Overflow!");
-    else
-    {
-        printf("Enter element: ");
-        scanf("%d", &x);
-        stack[++top] = x;
-        printf("%d pushed into stack", x);
-    }
-}
-
-void pop()
-{
-    if(top == -1)
-        printf("\nStack Underflow!");
-    else
-        printf("\nDeleted element: %d", stack[top--]);
-}
-
-void display()
-{
-    int i;
-    printf("\n--- Stack Status ---");
-    printf("\nMaximum Size: %d", MAX);
-    printf("\nCurrent Size: %d", top+1);
-    printf("\nTop Index: %d", top);
-
-    if(top == -1)
-        printf("\nStack is Empty");
-    else
-    {
-        printf("\nStack elements (Top to Bottom):\n");
-        for(i=top; i>=0; i--)
-        {
-            if(i == top)
-                printf("| %d | <-- TOP\n", stack[i]);
-            else
-                printf("| %d |\n", stack[i]);
-        }
-    }
-}
-
-int main()
-{
-    int ch;
-    do
-    {
-        printf("\n\n========== STACK MENU ==========");
-        printf("\n1. Push an Element");
-        printf("\n2. Pop an Element");
-        printf("\n3. Display Stack");
-        printf("\n4. Exit");
-        printf("\nEnter your choice: ");
-        scanf("%d", &ch);
-
-        switch(ch)
-        {
-            case 1: push(); break;
-            case 2: pop(); break;
-            case 3: display(); break;
-            case 4: printf("\nExiting program..."); break;
-            default: printf("\nInvalid choice!");
-        }
-    } while(ch != 4);
-
-    return 0;
-}
-
-PROGRAM4:
-#include <stdio.h>
-#define MAX 3
-
-int queue[MAX], front = -1, rear = -1;
-
-void addJob()
-{
-    int job;
-    if(rear == MAX-1)
-        printf("\nQueue Overflow!");
-    else
-    {
-        printf("Enter print job number: ");
-        scanf("%d", &job);
-
-        if(front == -1)
-            front = 0;
-
-        queue[++rear] = job;
-        printf("Print job %d added successfully.", job);
-    }
-}
-
-void processJob()
-{
-    if(front == -1)
-        printf("\nQueue Underflow!");
-    else
-    {
-        printf("\nProcessing print job %d", queue[front++]);
-
-        if(front > rear)
-            front = rear = -1;
-    }
-}
-
-void displayCount()
-{
-    if(front == -1)
-        printf("\nNumber of print jobs waiting: 0");
-    else
-        printf("\nNumber of print jobs waiting: %d", rear-front+1);
-}
-
-int main()
-{
-    int ch;
-    do
-    {
-        printf("\n\n--- PRINTER QUEUE MENU ---");
-        printf("\n1. Add Print Job");
-        printf("\n2. Process Print Job");
-        printf("\n3. Display Number of Waiting Jobs");
-        printf("\n4. Exit");
-        printf("\nEnter your choice: ");
-        scanf("%d", &ch);
-
-        switch(ch)
-        {
-            case 1: addJob(); break;
-            case 2: processJob(); break;
-            case 3: displayCount(); break;
-            case 4: printf("\nExiting Printer Queue Program."); break;
-            default: printf("\nInvalid choice!");
-        }
-    } while(ch != 4);
-
-    return 0;
-}
-
-PROGRAM 5:
-#include <stdio.h>
-#include <stdlib.h>
-
-struct node {
-    int co, pow;
-    struct node *next;
-};
-
-struct node *readpoly() {
-    struct node *h, *t, *n;
-    int d;
-
-    h = malloc(sizeof(struct node));
-    h->next = h;
-    t = h;
-
-    printf("Enter degree: ");
-    scanf("%d", &d);
-
-    for (int i = 0; i <= d; i++) {
-        n = malloc(sizeof(struct node));
-        printf("Enter coefficient and power: ");
-        scanf("%d%d", &n->co, &n->pow);
-        t->next = n;
-        t = n;
-    }
-    t->next = h;
-    return h;
-}
-
-void display(struct node *h) {
-    struct node *t = h->next;
-    while (t != h) {
-        printf("%dx^%d ", t->co, t->pow);
-        t = t->next;
-    }
-    printf("\n");
-}
-
-struct node *add(struct node *a, struct node *b) {
-    struct node *h, *t, *n, *p, *q;
-    h = malloc(sizeof(struct node));
-    h->next = h;
-    t = h;
-    p = a->next;
-    q = b->next;
-
-    while (p != a && q != b) {
-        n = malloc(sizeof(struct node));
-
-        if (p->pow == q->pow) {
-            n->co = p->co + q->co;
-            n->pow = p->pow;
-            p = p->next;
-            q = q->next;
-        } else if (p->pow > q->pow) {
-            *n = *p;
-            p = p->next;
-        } else {
-            *n = *q;
-            q = q->next;
-        }
-
-        t->next = n;
-        t = n;
-    }
-
-    while (p != a) {
-        n = malloc(sizeof(struct node));
-        *n = *p;
-        t->next = n;
-        t = n;
-        p = p->next;
-    }
-
-    while (q != b) {
-        n = malloc(sizeof(struct node));
-        *n = *q;
-        t->next = n;
-        t = n;
-        q = q->next;
-    }
-
-    t->next = h;
-    return h;
-}
-
-int main() {
-    struct node *p1, *p2, *sum;
-
-    printf("Enter POLY1:\n");
-    p1 = readpoly();
-
-    printf("Enter POLY2:\n");
-    p2 = readpoly();
-
-    sum = add(p1, p2);
-
-    printf("POLY1: ");
-    display(p1);
-
-    printf("POLY2: ");
-    display(p2);
-
-    printf("POLYSUM: ");
-    display(sum);
-
-    return 0;
-}
-PROGRAM6:
-#include <stdio.h>
-#include <stdlib.h>
-
-struct node {
-    int data;
-    struct node *left, *right;
-};
-
-struct node *insert(struct node *root, int x) {
-    struct node *n = malloc(sizeof(struct node));
-    n->data = x;
-    n->left = n->right = NULL;
-
-    if (root == NULL)
-        return n;
-
-    struct node *q[100], *t;
-    int f = 0, r = 0;
-    q[r++] = root;
-
-    while (f < r) {
-        t = q[f++];
-
-        if (t->left == NULL) {
-            t->left = n;
-            return root;
-        }
-        q[r++] = t->left;
-
-        if (t->right == NULL) {
-            t->right = n;
-            return root;
-        }
-        q[r++] = t->right;
-    }
-    return root;
-}
-
-void preorder(struct node *r) {
-    if (r) {
-        printf("%d ", r->data);
-        preorder(r->left);
-        preorder(r->right);
-    }
-}
-
-void inorder(struct node *r) {
-    if (r) {
-        inorder(r->left);
-        printf("%d ", r->data);
-        inorder(r->right);
-    }
-}
-
-void postorder(struct node *r) {
-    if (r) {
-        postorder(r->left);
-        postorder(r->right);
-        printf("%d ", r->data);
-    }
-}
-
-int main() {
-    struct node *root = NULL;
-    int ch, n, x;
-
-    do {
-        printf("\n1.Create  2.Preorder  3.Inorder");
-        printf("\n4.Postorder  5.Exit\nChoice: ");
-        scanf("%d", &ch);
-
-        switch (ch) {
-        case 1:
-            printf("Enter number of nodes: ");
-            scanf("%d", &n);
-            for (int i = 0; i < n; i++) {
-                scanf("%d", &x);
-                root = insert(root, x);
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                C[i][j] = A[i][j] + B[i][j];
             }
-            break;
-        case 2: preorder(root); break;
-        case 3: inorder(root); break;
-        case 4: postorder(root); break;
         }
-    } while (ch != 5);
 
-    return 0;
+        System.out.println("Sum of two matrices:");
+
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                System.out.print(C[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
 }
 
+PROGRAM 2:
+class Stack {
+int[] stack = new int[10];
+int top = -1;
 
+// Push an element into the stack
+void push(int value) {
+if (top == 9) {
+System.out.println(&quot;Stack Overflow&quot;);
+} else {
+top++;
+stack[top] = value;
+System.out.println(value + &quot; pushed into stack&quot;);
+}
+}
 
-    return 0;
+// Pop an element from the stack
+int pop() {
+if (top == -1) {
+System.out.println(&quot;Stack Underflow&quot;);
+return -1;
+} else {
+int value = stack[top];
+top--;
+return value;
+}
+}
+
+// Display the top element
+void peek() {
+if (top == -1) {
+System.out.println(&quot;Stack is empty&quot;);
+} else {
+System.out.println(&quot;Top element: &quot; + stack[top]);
+}
+}
+
+// Display all elements
+void display() {
+if (top == -1) {
+System.out.println(&quot;Stack is empty&quot;);
+} else {
+System.out.println(&quot;Stack elements:&quot;);
+for (int i = top; i &gt;= 0; i--) {
+System.out.println(stack[i]);
+}
+}
+}
+}
+
+public class StackDemo {
+public static void main(String[] args) {
+
+Stack s = new Stack();
+
+// Push operations
+
+s.push(10);
+s.push(20);
+s.push(30);
+s.push(40);
+
+// Display stack
+s.display();
+
+// Peek operation
+s.peek();
+
+// Pop operation
+System.out.println(&quot;Popped element: &quot; + s.pop());
+
+// Display after pop
+s.display();
+
+// Peek again
+s.peek();
+}
+}
+PROGRAM 3:
+import java.util.Scanner;
+
+class Student {
+String USN;
+String Name;
+String Branch;
+String Phone;
+
+Student(String usn, String name, String branch, String phone) {
+USN = usn;
+Name = name;
+Branch = branch;
+Phone = phone;
+}
+
+void display() {
+System.out.println(USN + &quot;\t&quot; + Name + &quot;\t&quot; + Branch + &quot;\t&quot; + Phone);
+}
+}
+
+public class StudentDemo {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+
+System.out.print(&quot;Enter number of students: &quot;);
+int N = sc.nextInt();
+
+Student[] students = new Student[N];
+
+for (int i = 0; i &lt; N; i++) {
+System.out.println(&quot;\nEnter details of Student &quot; + (i + 1));
+
+System.out.print(&quot;Enter USN: &quot;);
+String usn = sc.next();
+
+System.out.print(&quot;Enter Name: &quot;);
+String name = sc.next();
+
+System.out.print(&quot;Enter Branch: &quot;);
+String branch = sc.next();
+
+System.out.print(&quot;Enter Phone: &quot;);
+String phone = sc.next();
+
+students[i] = new Student(usn, name, branch, phone);
+}
+
+System.out.println(&quot;\n----------------------------------------------------------&quot;);
+System.out.println(&quot;USN\t\tName\tBranch\tPhone&quot;);
+System.out.println(&quot;----------------------------------------------------------&quot;);
+
+for (int i = 0; i &lt; N; i++) {
+students[i].display();
+}
+
+sc.close();
+}
+
+}
+PROGRAM4:
+class Shape {
+void draw() {
+System.out.println("Drawing a shape");
+}
+
+void erase() {
+System.out.println("Erasing a shape");
+}
+}
+
+class Circle extends Shape {
+@Override
+void draw() {
+System.out.println("Drawing a Circle");
+}
+
+@Override
+void erase() {
+System.out.println("Erasing a Circle");
+}
+}
+
+class Triangle extends Shape {
+@Override
+void draw() {
+System.out.println("Drawing a Triangle");
+
+}
+
+@Override
+void erase() {
+System.out.println("Erasing a Triangle");
+}
+}
+
+class Square extends Shape {
+@Override
+void draw() {
+System.out.println("Drawing a Square");
+}
+
+@Override
+void erase() {
+System.out.println("Erasing a Square");
+}
+}
+
+public class Main {
+public static void main(String[] args) {
+Shape s;
+
+Circle c = new Circle();
+Triangle t = new Triangle();
+Square sq = new Square();
+
+s = c;
+s.draw();
+
+s.erase();
+
+s = t;
+s.draw();
+s.erase();
+
+s = sq;
+s.draw();
+s.erase();
+}
+}
+PROGRAM 5:
+import java.util.Scanner;
+
+interface Resizable {
+void resizeWidth(int width);
+void resizeHeight(int height);
+}
+
+class Rectangle implements Resizable {
+int width, height;
+
+Rectangle(int width, int height) {
+this.width = width;
+this.height = height;
+}
+
+public void resizeWidth(int width) {
+this.width = width;
+}
+
+public void resizeHeight(int height) {
+this.height = height;
+}
+
+void display() {
+System.out.println(&quot;Width: &quot; + width);
+System.out.println(&quot;Height: &quot; + height);
+}
+
+}
+
+public class Main {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+
+System.out.print(&quot;Enter original width: &quot;);
+int w = sc.nextInt();
+
+System.out.print(&quot;Enter original height: &quot;);
+int h = sc.nextInt();
+
+Rectangle r = new Rectangle(w, h);
+
+System.out.println(&quot;Original Rectangle:&quot;);
+r.display();
+
+System.out.print(&quot;Enter new width: &quot;);
+int newWidth = sc.nextInt();
+
+System.out.print(&quot;Enter new height: &quot;);
+int newHeight = sc.nextInt();
+
+r.resizeWidth(newWidth);
+r.resizeHeight(newHeight);
+
+System.out.println(&quot;Resized Rectangle:&quot;);
+r.display();
+
+sc.close();
+
+}
+}
+PROGRAM 6:
+Addition.java
+
+package mypack;
+
+import java.util.Scanner;
+
+public class Addition {
+public void add() {
+Scanner sc = new Scanner(System.in);
+
+System.out.print(&quot;Enter first number: &quot;);
+int a = sc.nextInt();
+
+System.out.print(&quot;Enter second number: &quot;);
+int b = sc.nextInt();
+
+int sum = a + b;
+
+System.out.println(&quot;Sum = &quot; + sum);
+}
+}
+Step 2: Import the package into another class
+
+TestPackage.java
+
+import mypack.Addition;
+
+public class TestPackage {
+public static void main(String[] args) {
+
+Addition obj = new Addition();
+
+obj.add();
+}
+}
+
+Step 3: Directory Structure
+Project
+│
+├── mypack
+│ └── Addition.java
+│
+└── TestPackage.java
+
+Step 4: Compilation and Execution
+javac -d . mypack/Addition.java
+javac TestPackage.java
+java TestPackage
+PROGRAM 7:
+import java.util.Scanner;
+
+// User-defined exception
+class DivisionByZero extends Exception {
+DivisionByZero(String msg) {
+super(msg);
+}
+}
+
+class Main {
+public static void main(String[] args) {
+
+Scanner sc = new Scanner(System.in);
+
+try {
+System.out.print(&quot;Enter numerator: &quot;);
+int a = sc.nextInt();
+
+System.out.print(&quot;Enter denominator: &quot;);
+int b = sc.nextInt();
+
+if (b == 0) {
+throw new DivisionByZero(&quot;Cannot divide by zero&quot;);
+}
+
+int result = a / b;
+System.out.println(&quot;Result = &quot; + result);
+}
+
+catch (DivisionByZero e) {
+System.out.println(&quot;Exception: &quot; + e.getMessage());
+}
+
+finally {
+System.out.println(&quot;Finally block is executed&quot;);
+}
+}
+}
+PROGRAM 8:
+class MyThread extends Thread {
+
+// Constructor
+MyThread() {
+super(); // Calls the Thread class constructor
+System.out.println(&quot;Child thread created&quot;);
+}
+
+// run() method
+public void run() {
+for (int i = 1; i &lt;= 5; i++) {
+System.out.println(&quot;Child Thread: &quot; + i);
+}
+}
+}
+
+public class ThreadDemo {
+public static void main(String[] args) {
+
+// Creating child thread object
+MyThread t = new MyThread();
+
+// Starting child thread
+t.start();
+
+// Main thread execution
+for (int i = 1; i &lt;= 5; i++) {
+System.out.println(&quot;Main Thread: &quot; + i);
+}
+}
+}
+PROGRAM 9:
+import java.util.Scanner;
+
+enum Department {
+CSE, ISE, ECE, MECH
+}
+
+public class EnumDemo {
+public static void main(String[] args) {
+
+Scanner sc = new Scanner(System.in);
+
+System.out.print(&quot;Enter Department (CSE, ISE, ECE, MECH): &quot;);
+String input = sc.nextLine();
+
+// Convert String into Enum constant
+Department dept = Department.valueOf(input.toUpperCase());
+
+System.out.println(&quot;Selected Department: &quot; + dept);
+
+sc.close();
+}
 }
